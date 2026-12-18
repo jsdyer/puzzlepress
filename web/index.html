@@ -4,37 +4,112 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <title>Make printable word searches and logic puzzles · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./press.svg" type="image/svg+xml">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
+  <a class="skip" href="#main">Skip to puzzle</a>
+  <header class="bar">
+    <a href="https://coolcode.ca/">← CoolCode.ca</a>
+    <span>By Jeffrey Dyer</span>
+    <a href="{{SOURCE_URL}}">Source &amp; guide ↗</a>
+  </header>
   <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+    <div class="mast">
+      <h1><svg viewBox="0 0 96 96" aria-hidden="true"><image href="./press.svg" width="96" height="96"/></svg>{{TITLE}}</h1>
+      <div>
+        <p class="intro">Play and print word searches and logic grids. Pick a theme or <button id="write" hidden>bring your own words</button><noscript>use your own words</noscript>.</p>
+        {{COMMITMENTS}}
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
+    </div>
+    <noscript>
+      <p>Enable JavaScript to make a puzzle in your browser. For a paper challenge, write HALIFAX, MONTRÉAL and BURNABY across or down a 10 × 10 grid. Drop the accent, fill the gaps with random letters and swap with a friend.</p>
+    </noscript>
+    <section id="press" aria-label="Puzzle maker" hidden>
+      <div class="controls">
+        <div class="switch" role="group" aria-label="Puzzle type">
+          <button id="words" aria-pressed="true">Word search</button>
+          <button id="logic" aria-pressed="false">Logic grid</button>
+        </div>
+        <label>Theme<select id="theme"></select></label>
+        <label id="level-wrap">Difficulty<select id="level"><option value="easy">Easy</option><option value="classic">Classic</option></select></label>
+        <label>Issue no.<input id="seed" type="number" min="1" inputmode="numeric" required></label>
+        <button id="shuffle">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 4-3m6-6c1-2 2-3 4-3h2m-3-3 3 3-3 3"/></svg>
+          Shuffle
+        </button>
+      </div>
+      <div id="editor" hidden>
+        <label for="custom">Make your own word search</label>
+        <p id="limits"></p>
+        <textarea id="custom" autocomplete="off" spellcheck="false" rows="3" maxlength="1000" aria-describedby="limits" placeholder="Halifax, Montréal, St John's"></textarea>
+        <div class="actions"><button id="make">Make puzzle</button><span id="error" role="alert"></span></div>
+      </div>
+      <article id="issue" aria-labelledby="title">
+        <div class="ticket">
+          <div>
+            <div class="kicker"><span id="word-type">Word search · </span><span id="kind"></span> · <span id="issue-no"></span></div>
+            <h2 id="title"></h2>
+          </div>
+          <div id="progress" aria-live="polite"></div>
+          <div class="paper-label"><b>Puzzle Press</b><span class="on-key">Answer key</span><span class="on-sheet">Name __________________</span></div>
+        </div>
+        <p id="directions"></p>
+        <p id="status" role="status"></p>
+        <div class="spread">
+          <div class="grid-wrap">
+            <div id="board" role="group" aria-label="Word search letters" aria-describedby="directions"></div>
+            <table id="matrix" hidden><caption>Positions</caption>
+              <thead><tr><th scope="col">Name</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="column">
+            <div id="bank">
+              <h3 id="bank-title">Find the words</h3>
+              <ul id="list"></ul>
+              <ol id="clues" hidden></ol>
+              <p id="prompt"></p>
+              <p id="legend" class="on-key">R counts rows from the top. C counts columns from the left.</p>
+            </div>
+            <div class="actions play">
+              <button id="hint">Hint</button>
+              <button id="check" hidden>Check</button>
+              <button id="solution">Show answer</button>
+              <button id="reset">Reset</button>
+            </div>
+            <div class="actions print">
+              <button id="sheet">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H2V9h20v9h-4M6 14h12v7H6zM18 11h1"/></svg>
+                Print puzzle
+              </button>
+              <button id="answers">Print key</button>
+            </div>
+            <div id="share">
+              <a id="link" href="#">Link to this issue</a>
+              <button id="copy">Copy link</button>
+              <span id="feedback" role="status"></span>
+            </div>
+            <p id="note"></p>
+          </div>
+        </div>
+        <div class="credit">Puzzle Press &nbsp; / &nbsp; coolcode.ca/puzzlepress &nbsp; • &nbsp; By Jeffrey Dyer</div>
+      </article>
     </section>
     <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
+    <details>
+      <summary>How to play, print and share</summary>
+      <p><strong>Word search.</strong> Drag from one end of a word to the other, or tap its first and last letters. On a keyboard, Tab to the grid, move with the arrow keys and select each end with Enter or Space. Escape cancels a selection. Either end works. A hint marks the first letter of an unfound word.</p>
+      <p><strong>Logic grid.</strong> Each name belongs in one numbered position. Select a square once for yes, twice for no or three times to clear it. Use Check to test your choices. A hint shows one correct position.</p>
+      <p><strong>Print.</strong> Print puzzle gives you a clean worksheet, even after solving. Print key gives you a separate solution. Choose portrait orientation for Letter or A4 paper. You can also save a PDF from your print dialog.</p>
+      <p><strong>Share.</strong> The same type, theme, difficulty and issue number give the same puzzle. Shuffle picks another issue. Changing a setting clears play. Send a built-in puzzle link to start a friend at the beginning. For custom lists, share a printed sheet or PDF.</p>
+    </details>
+    <aside><strong>Your list stays in this tab.</strong> Puzzle Press sends no words or guesses to a server and saves no progress. The site counter records aggregate visits. Reloading clears play. Printing or saving a PDF gives a copy to your chosen destination.</aside>
+    <p class="related">Try the <a id="midway" href="#theme=midway&amp;seed=1997">midway word search</a> or explore Canadian telescopes with <a href="https://coolcode.ca/observatoryatlas/">Observatory Atlas</a>.</p>
   </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. <span class="by">By Jeffrey Dyer.</span> {{ISSUE_LINK}}</footer>
 </body>
 </html>

@@ -1,16 +1,24 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "puzzlepress",
+  "title": "Puzzle Press",
+  "description": "Play and print word searches and logic puzzles. Pick a Canadian theme or make a word search from your own list.",
+  "category": "media",
+  "tags": [
+    "puzzles",
+    "word search",
+    "logic",
+    "printable",
+    "Canada",
+    "classroom",
+    "games"
+  ],
+  "icon": "gamepad-2",
+  "url": "/puzzlepress/",
+  "source": "https://github.com/jsdyer/puzzlepress",
   "hosting": "project",
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "detail": "The browser builds puzzles from a puzzle number and built-in themes or your own word list."
   }
 }
